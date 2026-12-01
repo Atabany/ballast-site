@@ -54,4 +54,4 @@ Checked on 25 November 2026 against the code of 1.4.0 (tag `v1.4.0`; the app cod
 
 ## History
 
-The site launched on 5 November 2026 describing 1.0.1, moved to the 1.1 app on 8 November, and to Ballast 2 ("Daybreak", 1.4.0) on the `ballast2` branch on 25 November. The prelaunch sources and their switch are gone.
+The site launched on 5 November 2026 describing 1.0.1, moved to the 1.1 app on 8 November, to Ballast 2 ("Daybreak", 1.4.0) on the `ballast2` branch on 25 November, and to 1.5.0 on 1 December (the home page's "What's new", checked against the 1.5.0 What's New text and the app's handoff; the owner's iPhone confirmed the Lock Screen countdown fix). The prelaunch sources and their switch are gone.
