@@ -2,14 +2,15 @@
 
 > Your plan for the next urge. Private. Secular. No brain myths. Official website by Mohamed Elatabany.
 
-Ballast is an on-device iPhone app (iOS 26 or later) for adults who want to quit porn and compulsive masturbation (PMO). It has a four-step panic button for urges, if-then plans, a streak clock, ten levels that a slip never takes away, and a one-tap iOS adult-website filter. The full urge flow, slip support and the filter are free. There is no account and no server. Personal entries stay on device; Apple and RevenueCat process purchases. It uses skills from CBT and ACT. It is not treatment.
+Ballast is an on-device app for Android and iPhone (iOS 26 or later) for adults who want to quit porn and compulsive masturbation (PMO). It has a four-step panic button for urges, if-then plans, a streak clock, ten levels that a slip never takes away, and a one-tap iOS adult-website filter. The full urge flow, slip support and the filter are free. There is no account and no server. Personal entries stay on device; Apple or Google Play handles payments, and RevenueCat manages subscriptions. It uses skills from CBT and ACT. It is not treatment.
 
 App Store listing: https://apps.apple.com/app/id6803731313
+Google Play: https://play.google.com/store/apps/details?id=com.atabany.ballast
 Facts checked: 25 November 2026
 
 ## Plain product summary
 
-What it is: an iPhone app that helps adults quit porn and compulsive masturbation (PMO). Made by one independent developer, Mohamed Elatabany. Requires iOS 26 or later. iPhone only. The App Store name is "Ballast: Quit PMO Addiction", App Store ID 6803731313. This describes version 1.5.0, released 26 November 2026. Version 1.4.0 (13 November 2026) was a full redesign; 1.5.0 keeps the Panic countdown on the Lock Screen after the Live Activities question and makes app lock cover everything the app has open. It has five tabs: Home, Progress, Panic, Toolkit and Blocker.
+What it is: an app for Android and iPhone that helps adults quit porn and compulsive masturbation (PMO). Made by one independent developer, Mohamed Elatabany. Android download: https://play.google.com/store/apps/details?id=com.atabany.ballast . The iPhone app requires iOS 26 or later. The App Store name is "Ballast: Quit PMO Addiction", App Store ID 6803731313. This describes version 1.5.0, released 26 November 2026. Version 1.4.0 (13 November 2026) was a full redesign; 1.5.0 keeps the Panic countdown on the Lock Screen after the Live Activities question and makes app lock cover everything the app has open. It has five tabs: Home, Progress, Panic, Toolkit and Blocker.
 
 - Home. A light in the colours of the person's level, a streak clock that counts to the second, a goal of 7 to 365 days in a row with the date it lands on, four quick actions (Check in, Breathe, Journal, Reset), today's two minutes, the filter's state, and a button, "I'm having an urge".
 - Panic. Four steps: breathe with a light (in for four, out for six) beside one of the person's own reasons; do their own if-then plan, or pick one of three small things; ride it out on a ten-minute timer, with sound, exercises or someone to text; then say how it went, "It passed" or "I slipped". It opens from Home, the Panic tab, Control Centre or Siri, and works with no plan saved and no connection. The timer also runs on the Lock Screen as a Live Activity. The whole flow is free.
@@ -23,11 +24,11 @@ Free: the whole urge flow, slip logging and after-slip support; streak, total da
 
 Pro: the commitment lock; blocked apps; up to 25 sites of your own; unlimited if-then plans; Insights and the weekly review; course weeks 2 to 4 and the rest of the library; every month and the whole journal; unlimited habits. Sold as monthly, yearly or lifetime. Prices are shown in the App Store.
 
-Privacy: no account and no server. Personal entries stay on the device, though Apple's iCloud or computer backups of the phone can include app data. Ballast asks RevenueCat whether the user has Pro each time the app is opened or comes back to the front. No browsing or app data leaves the phone; Apple's picker hides app choices from Ballast. Apple and RevenueCat process purchases. No analytics or advertising SDKs.
+Privacy: no account and no server. Personal entries stay on the device, though Apple's iCloud or computer backups of the phone can include app data. Ballast asks RevenueCat whether the user has Pro each time the app is opened or comes back to the front. No browsing or app data leaves the phone; Apple's picker hides app choices from Ballast. Apple or Google Play handles payments, and RevenueCat manages subscriptions. No analytics or advertising SDKs.
 
 Limits: it is not treatment and does not diagnose. It has no community or groups. It cannot stop a determined device owner. Apple does not say which other browsers its filter covers, and it filters websites, not what is inside other apps. There is no outcome data for the app. It makes no claims about dopamine, rewiring or fixed timelines; it uses skills from CBT and ACT, and research on those is promising with a high risk of bias.
 
-Who it may not suit: people who want a community, a faith-based program, reports sent to another person, or Android.
+Who it may not suit: people who want a community, a faith-based program, or reports sent to another person.
 
 ## Pages
 

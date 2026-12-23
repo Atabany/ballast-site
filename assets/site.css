@@ -1,5 +1,4 @@
-/* Ballast: Daybreak. A light on a night-black ground, in the app's own tokens (DesignSystem/Theme.swift).
-   Dark only, like the app. No web fonts, no framework. */
+
 :root {
   --ink: #08080D; --surface: #14151D; --raised: #1D1F2A; --hairline: #2A2D3B;
   --ember: #FF8A4C; --gold: #FFCB5C;
@@ -273,3 +272,7 @@ button.primary { background: var(--sunrise); border-color: transparent; color: v
   .card-plan p { color: #000; }
 }
 @media (scripting: none) { #builder, #print-btn { display: none; } }
+
+.stores { display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;}
+.stores img { display:block; }
+@media(max-width:520px){.head-row .stores{grid-column:1/-1;grid-row:2}.site-nav{grid-row:3}}

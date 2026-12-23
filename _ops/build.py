@@ -30,6 +30,7 @@ assert SITE.startswith('https://') and SITE.endswith('/'), 'SITE_URL must be htt
 APP = C['appId']
 E = lambda s: html.escape(s, quote=True)
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+PLAY = 'https://play.google.com/store/apps/details?id=com.atabany.ballast'
 BADGE = 'assets/app-store-badge.svg'
 ICON = 'assets/icon-112.png'
 
@@ -82,9 +83,10 @@ def store_url(tag):
 
 
 def store_link(tag, cls='store'):
-    return (f'<a class="{cls}" href="{E(store_url(tag))}" aria-label="Download Ballast on the App Store">'
+    return (f'<span class="stores"><a class="{cls}" href="{E(store_url(tag))}" aria-label="Download Ballast on the App Store">'
             f'<img class="icon" src="{ICON}" alt="" width="56" height="56">'
-            f'<img class="badge" src="{BADGE}" alt="Download on the App Store" width="150" height="50"></a>')
+            f'<img class="badge" src="{BADGE}" alt="Download on the App Store" width="150" height="50"></a>'
+            f'<a href="{PLAY}"><img src="assets/google-play.svg" width="169" height="50" alt="Get it on Google Play"></a></span>')
 
 
 def page_source(name):
@@ -200,8 +202,8 @@ def schema(page, pages, body):
     if kind == 'home':
         out.append({'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '#site', 'name': 'Ballast', 'url': SITE, 'inLanguage': 'en', 'description': page['description']})
         out.append({'@context': 'https://schema.org', '@type': 'MobileApplication', '@id': SITE + '#app', 'name': C['storeName'], 'url': SITE,
-                    'downloadUrl': f'https://apps.apple.com/app/id{APP}', 'installUrl': f'https://apps.apple.com/app/id{APP}',
-                    'operatingSystem': 'iOS ' + C['minimumOS'] + ' or later', 'applicationCategory': C['category'], 'softwareVersion': C['version'],
+                    'downloadUrl': [f'https://apps.apple.com/app/id{APP}', PLAY], 'installUrl': [f'https://apps.apple.com/app/id{APP}', PLAY],
+                    'operatingSystem': ['iOS ' + C['minimumOS'] + ' or later', 'Android'], 'applicationCategory': C['category'], 'softwareVersion': C['version'],
                     'image': SITE + 'assets/discovery-icon.png', 'description': C['facts'], 'author': author, 'publisher': author})
     elif kind in ('article', 'tool'):
         out.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': page['h1'], 'description': page['description'], 'url': url, 'mainEntityOfPage': url,
@@ -257,7 +259,7 @@ def site_header(page):
     links = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == page['file'] else '') + f'>{t}</a>' for h, t in nav)
     return (f'<header class="site-head"><div class="wrap head-row"><a class="brand" href="index.html"><img src="assets/icon-64.png" alt="" width="34" height="34"><span>Ballast</span></a>'
             f'<nav class="site-nav" aria-label="Main">{links}</nav>'
-            f'<a class="head-badge" href="{E(store_url(tag))}" aria-label="Download Ballast on the App Store"><img src="{BADGE}" alt="Download on the App Store" width="120" height="40"></a></div></header>')
+            f'<span class="stores"><a class="head-badge" href="{E(store_url(tag))}" aria-label="Download Ballast on the App Store"><img src="{BADGE}" alt="Download on the App Store" width="120" height="40"></a><a href="{PLAY}"><img src="assets/google-play.svg" width="135" height="40" alt="Get it on Google Play"></a></span></div></header>')
 
 
 def site_footer(page, pages):
@@ -265,7 +267,7 @@ def site_footer(page, pages):
     return (f'<footer class="site-foot"><div class="wrap foot-grid"><div><p class="foot-title">Guides and tools</p><ul class="plain">{guides}</ul></div>'
             f'<div><p class="foot-title">Ballast</p><ul class="plain"><li><a href="index.html">Home</a></li><li><a href="about.html">About and method</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="support.html#more-help">Getting more help</a></li></ul></div>'
             f'<div class="foot-note"><p>{E(C["facts"])}</p><p>Made by <a href="about.html">{E(C["author"])}</a>. This site sets no cookies and runs no analytics. <a href="mailto:{C["contact"]}">Send a correction</a>.</p>'
-            f'<p class="small">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p></div></div></footer>')
+            f'<p class="small"><a href="{PLAY}">Ballast on Google Play</a> · Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p></div></div></footer>')
 
 
 def human_date(iso):
@@ -322,7 +324,7 @@ def write_support_files(pages, out):
     lines = lambda items, summary: '\n'.join(f'- [{p.get("linkText") or p["title"]}]({page_url(p["file"])})' + (f': {p["summary"]} Updated {p["updated"]}.' if summary and p.get('summary') else '') for p in items)
     guides = [p for p in listed if p.get('linkText')]
     core = [p for p in listed if not p.get('linkText')]
-    head_txt = f'# {C["storeName"]}\n\n> {C["promise"]} Official website by {C["author"]}.\n\n{C["facts"]}\n\nApp Store listing: {store}\nFacts checked: {C["factsChecked"]}\n'
+    head_txt = f'# {C["storeName"]}\n\n> {C["promise"]} Official website by {C["author"]}.\n\n{C["facts"]}\n\nApp Store listing: {store}\nGoogle Play: {PLAY}\nFacts checked: {C["factsChecked"]}\n'
     tail = '\nThis file is a plain reference for readers and assistants. It does not establish search ranking or AI recommendations.\n'
     (out / 'llms.txt').write_text(head_txt + '\n## Pages\n\n' + lines(core, False) + '\n\n## Guides and tools\n\n' + lines(guides, False) + '\n' + tail)
     full = (OPS / 'llms-product.md').read_text().strip()

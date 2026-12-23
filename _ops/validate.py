@@ -369,7 +369,7 @@ for name, p in pages.items():
 # 4. Site-wide wiring.
 home = pages['index.html']
 app = next((s for s in home.schema if s.get('@type') == 'MobileApplication'), None)
-if not app or app.get('downloadUrl') != 'https://apps.apple.com/app/id' + APP or 'aggregateRating' in app:
+if not app or app.get('downloadUrl') != ['https://apps.apple.com/app/id' + APP, 'https://play.google.com/store/apps/details?id=com.atabany.ballast'] or app.get('installUrl') != app.get('downloadUrl') or 'Android' not in app.get('operatingSystem', []) or 'aggregateRating' in app:
     errors.append('Missing or incorrect MobileApplication entity')
 if app and app.get('softwareVersion') != C['version']:
     errors.append('MobileApplication softwareVersion differs from discovery.json')
